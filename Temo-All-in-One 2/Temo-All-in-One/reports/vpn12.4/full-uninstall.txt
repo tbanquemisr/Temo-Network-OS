@@ -1,0 +1,26 @@
+Isolated Ubuntu lab with synthetic records. System service actions and Desktop interface switching simulated. Early Temo12 errors in reproduction logs are expected.
+<lab>
+{"state": "blocked", "reason": "Existing app and unresolved network paths: /etc/netplan/89-temo-desktop-bootstrap.yaml"}
+CANCEL
+Removal stopped: Custom systemd override requires inspection: /etc/systemd/system/temo-gateway.service.d/95-graceful-accounting.conf. Check service status and retain the recovery archive.
+{"state": "repair", "release": "1.0.0-lab.vpn9-stability", "desktop": "restoring", "routed": "reverted", "database": true}
+{"state": "repair", "release": "1.0.0-lab.vpn9-stability", "desktop": "restoring", "routed": "reverted", "database": true}
+CANCEL
+de18b9407b15647ea860d42f8e9313ef0d072d2f8aca6bd10efcdc3fbf29d8a2
+Full Uninstall stops internet and DHCP, restores the saved Ubuntu network,
+and removes Temo services, app, VPN core, settings, accounts, usage and logs.
+A verified private recovery archive stays in /var/backups/temo.
+Shared Ubuntu packages and external backups are kept. Use the local console.
+Type FULL UNINSTALL to remove Temo, or press Enter to cancel: Cancelled. Nothing was removed.
+/var/lib/temo/quota.db: OK
+FULL UNINSTALL
+de18b9407b15647ea860d42f8e9313ef0d072d2f8aca6bd10efcdc3fbf29d8a2
+Full Uninstall stops internet and DHCP, restores the saved Ubuntu network,
+and removes Temo services, app, VPN core, settings, accounts, usage and logs.
+A verified private recovery archive stays in /var/backups/temo.
+Shared Ubuntu packages and external backups are kept. Use the local console.
+Type FULL UNINSTALL to remove Temo, or press Enter to cancel: Verified private recovery archive (contains credentials): /var/backups/temo/temo-uninstall-20261218T212250494537Z.tar.gz
+Original Desktop networking restored. Temo application and database retained.
+Full uninstall completed. Recovery archives remain in /var/backups/temo
+Backup and SQLite integrity verified.
+PASS both service overrides removed after backup and Desktop restore.

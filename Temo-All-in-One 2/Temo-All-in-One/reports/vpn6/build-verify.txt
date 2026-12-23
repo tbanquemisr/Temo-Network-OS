@@ -1,0 +1,27 @@
+Signature Verified Successfully
+Signature Verified Successfully
+Signature Verified Successfully
+Signature Verified Successfully
+Signature Verified Successfully
+Signature Verified Successfully
+Signature Verified Successfully
+Signature Verified Successfully
+All local signatures VERIFIED
+Payload 225 unchanged 213 modified 12 added 0 removed 0
+SHA256SUMS
+app/api/temo_update_api.py
+app/release.version
+app/temo/backup_job.py
+app/temo/dashboard_wan.py
+app/temo/network_transaction.py
+app/temo/wan_dhcp.py
+app/temo/wan_policy.py
+app/web/js/pages/backup.js
+app/web/js/pages/temoWan.js
+app/web/js/pages/temoWanAdd.js
+release.version
+Original publisher files and archive contents, app versions, hashes, unchanged release trees OK
+Shell syntax and clean installer embedded file extraction OK
+Temo-All-in-One Python syntax OK 22
+extracted Python syntax OK 90
+Dashboard JS syntax OK 50

@@ -1,0 +1,3 @@
+PASS: weighted mode, replacement adapter, static form, submission, independent polling, stale worker
+PASS ar Single WAN default, 70/30, separate and shared nodes, preferred failover, Kill Switch, selection, single-line compatibility
+PASS en Single WAN default, 70/30, separate and shared nodes, preferred failover, Kill Switch, selection, single-line compatibility

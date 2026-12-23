@@ -1,0 +1,21 @@
+Files changed from Temo9 in the local application package
+SHA256SUMS
+app/NOTICE
+app/api/app.py
+app/api/schemas.py
+app/quota/db.py
+app/quota/dns_rules.py
+app/quota/service.py
+app/quota/shaping.py
+app/release.version
+app/run.py
+app/temo/clients.py
+app/temo/speed_plan.py
+app/web/js/components/downloadPlan.js
+app/web/js/components/ui.js
+app/web/js/core/api.js
+app/web/js/i18n/ar.js
+app/web/js/i18n/en.js
+app/web/js/pages/people.js
+app/web/js/pages/quota.js
+release.version

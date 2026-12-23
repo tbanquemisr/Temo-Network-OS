@@ -1,0 +1,39 @@
+...................................F.................................... [ 80%]
+..................                                                       [100%]
+=================================== FAILURES ===================================
+_______________________ test_actual_kernel_policy_routes _______________________
+
+    def test_actual_kernel_policy_routes():
+        # Isolated user+network namespace; no host interface or systemd changes.
+        script=Path(__file__).with_name('multiwan-kernel-lab.py')
+        result=subprocess.run(['unshare','-Urn',sys.executable,str(script),str(os.stat('/proc/self/ns/net').st_ino)],capture_output=True,text=True,timeout=20)
+>       assert result.returncode==0, result.stdout+result.stderr
+E       AssertionError: Traceback (most recent call last):
+E           File "<lab>/payload/app/temo/routed.py", line 263, in command
+E             r=subprocess.run(argv,check=True,capture_output=True,text=True,timeout=timeout)
+E               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           File "<python>/lib/python3.12/subprocess.py", line 571, in run
+E             raise CalledProcessError(retcode, process.args,
+E         subprocess.CalledProcessError: Command '['ip', 'link', 'add', 'wan0', 'type', 'veth', 'peer', 'name', 'peer0']' returned non-zero exit status 1.
+E         
+E         The above exception was the direct cause of the following exception:
+E         
+E         Traceback (most recent call last):
+E           File "<lab>/Temo-All-in-One/multiwan-kernel-lab.py", line 11, in <module>
+E             peer=f'peer{i}';ip('link','add',w.interface,'type','veth','peer','name',peer);ip('link','set',peer,'up');ip('link','set',w.interface,'up');ip('addr','add',w.address,'dev',w.interface)
+E                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           File "<lab>/Temo-All-in-One/multiwan-kernel-lab.py", line 8, in ip
+E             def ip(*a):return command(['ip',*a])
+E                               ^^^^^^^^^^^^^^^^^^
+E           File "<lab>/payload/app/temo/routed.py", line 266, in command
+E             raise RoutedError(f'{argv[0]} failed: {getattr(exc,"stderr",None) or exc}') from exc
+E         temo.routed.RoutedError: ip failed: Cannot open netlink socket: Operation not permitted
+E         
+E         
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['unshare', '-Urn', '<python>/bin/python3',...one) or exc}\') from exc\ntemo.routed.RoutedError: ip failed: Cannot open netlink socket: Operation not permitted\n\n').returncode
+
+test_multiwan.py:104: AssertionError
+=========================== short test summary info ============================
+FAILED test_multiwan.py::test_actual_kernel_policy_routes - AssertionError: T...
+1 failed, 89 passed in 2.75s

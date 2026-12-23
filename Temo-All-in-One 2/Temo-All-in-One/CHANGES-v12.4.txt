@@ -1,0 +1,14 @@
+Application changes since 12.3
+SHA256SUMS
+app/NOTICE
+app/api/app.py
+app/quota/db.py
+app/quota/service.py
+app/quota/shaping.py
+app/release.version
+app/run.py
+app/temo/speed_plan.py
+release.version
+
+Signed installation and migration manifests include Temo12.3 as a supported source.
+Additional tests in test_*_v124.py. See AUDIT-V12.4-AR.md.

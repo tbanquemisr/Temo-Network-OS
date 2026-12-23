@@ -1,0 +1,56 @@
+
+Ubuntu 24.04 ARM64 — first installation
+Temo 1.0.0-lab.vpn12-full installed. Activate the network from Temo Quick Setup to start the gateway.
+
+Temo 1.0.0-lab.vpn12-full
+This release is already installed at /opt/temo. Its configuration and database are preserved.
+No broken requirements found.
+1.0.0-lab.vpn12-full
+029d0804133b79807aeaa539a27c91ee5f95f1388dfe101f8a2628d42ec49bb1
+
+Removal lab, before network activation
+PASS daily plan plus a disposable SQLite account and device on the installed release
+FULL UNINSTALL
+029d0804133b79807aeaa539a27c91ee5f95f1388dfe101f8a2628d42ec49bb1
+Removal stopped: Finish or recover pending network operations first.. Check service status and retain the recovery archive.
+PASS removal stopped before changes with pending transaction
+CANCEL
+029d0804133b79807aeaa539a27c91ee5f95f1388dfe101f8a2628d42ec49bb1
+Full Uninstall stops internet and DHCP, restores the saved Ubuntu network,
+and removes Temo services, app, VPN core, settings, accounts, usage and logs.
+A verified private recovery archive stays in /var/backups/temo.
+Shared Ubuntu packages and external backups are kept. Use the local console.
+Type FULL UNINSTALL to remove Temo, or press Enter to cancel: Cancelled. Nothing was removed.
+PASS cancelled without removing the application.
+FULL UNINSTALL
+029d0804133b79807aeaa539a27c91ee5f95f1388dfe101f8a2628d42ec49bb1
+Full Uninstall stops internet and DHCP, restores the saved Ubuntu network,
+and removes Temo services, app, VPN core, settings, accounts, usage and logs.
+A verified private recovery archive stays in /var/backups/temo.
+Shared Ubuntu packages and external backups are kept. Use the local console.
+Type FULL UNINSTALL to remove Temo, or press Enter to cancel: Verified private recovery archive (contains credentials): /var/backups/temo/temo-uninstall-20261218T094953988494Z.tar.gz
+Full uninstall completed. Recovery archives remain in /var/backups/temo
+/etc/netplan/50-cloud-init.yaml: OK
+temo-uninstall-20261218T094537026749Z.tar.gz: OK
+temo-uninstall-20261218T094953988494Z.tar.gz: OK
+PASS complete removal, backup digest, Ubuntu networking unchanged on unconfigured installation.
+PASS recovered account, quota preference and SQLite consistency in private archive
+{"state": "clean", "residual": [], "reason": ""}
+
+Temo 1.0.0-lab.vpn12-full
+Install missing Ubuntu packages from the signed Noble archive:
+  ca-certificates conntrack curl dnsmasq-base iproute2 iputils-ping netplan.io nftables openssl python3-venv
+Install the signed application and its pinned Python wheels in /opt/temo.
+Create private configuration at /etc/temo and private state at /var/lib/temo.
+Register inactive systemd units:
+  temo-dnsmasq.service temo-gateway.service temo-network-recover.service temo-network-restore-wan.service temo-network-watchdog.service temo-network-watchdog.timer temo-routed-guard.service
+Roll out the network separately from the local console. Ubuntu packages are retained if application staging fails.
+
+Ubuntu 24.04 ARM64 — reinstallation
+Temo 1.0.0-lab.vpn12-full installed. Activate the network from Temo Quick Setup to start the gateway.
+
+Temo 1.0.0-lab.vpn12-full
+This release is already installed at /opt/temo. Its configuration and database are preserved.
+No broken requirements found.
+1.0.0-lab.vpn12-full
+029d0804133b79807aeaa539a27c91ee5f95f1388dfe101f8a2628d42ec49bb1

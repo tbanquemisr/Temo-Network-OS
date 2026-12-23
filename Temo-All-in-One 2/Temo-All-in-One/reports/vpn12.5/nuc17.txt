@@ -1,0 +1,20 @@
+Temo 12.2 installation fixture, simulated systemd and test TCP endpoint. Preflight failure expected.
+<lab>
+/tmp/env/lib/python3.12/site-packages/webauthn/helpers/verify_signature.py:3: CryptographyDeprecationWarning: DSA is deprecated and support will be removed in a future release. Use a more modern signature algorithm.
+  from cryptography.hazmat.primitives.asymmetric.dsa import DSAPublicKey
+{"state": "installed", "release": "1.0.0-lab.vpn12.2-audit", "lan_missing": true, "lan_port": "enp2s0", "lan_address": "10.10.0.1/23"}
+Expected preflight refusal before recovery: Services not ready: temo-gateway.service. Check systemctl status for these units; no update started.
+bffa22efac1d99fbaf39dd04253a53d53156760bd73b5db3b7461d74056061ae
+Private database snapshot (may include active metering, for diagnosis only): /var/backups/temo/temo-before-recovery-ufkehw7b.db
+Confirmed LAN address ready: enp2s0 10.10.0.1/23 carrier False
+No link. Connect the LAN cable and switch before testing client access or DHCP.
+Gateway service active and management port responding.
+{"state": "installed", "release": "1.0.0-lab.vpn12.2-audit", "lan_missing": false, "lan_port": "enp2s0", "lan_address": "10.10.0.1/23"}
+/var/lib/temo/quota.db: OK
+/etc/netplan/90-temo.yaml: OK
+/etc/temo/routed.json: OK
+temo-before-recovery-ufkehw7b.db: OK
+PASS 12.2 preflight after recovery, same data, WAN and Netplan, isolated TCP listener and simulated systemd
+Private database snapshot (may include active metering, for diagnosis only): /var/backups/temo/temo-before-recovery-9d92ts5e.db
+Verified private recovery archive (contains credentials): /var/backups/temo/temo-uninstall-20261219T052113182305Z.tar.gz
+PASS 12.2 stopped empty meter, snapshot, release and validated removal archive

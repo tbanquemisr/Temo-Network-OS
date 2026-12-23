@@ -1,0 +1,10 @@
+/tmp/env/lib/python3.12/site-packages/webauthn/helpers/verify_signature.py:3: CryptographyDeprecationWarning: DSA is deprecated and support will be removed in a future release. Use a more modern signature algorithm.
+  from cryptography.hazmat.primitives.asymmetric.dsa import DSAPublicKey
+dnsmasq: syntax check OK.
+30:42:40:11:22:33 -> 10.10.0.251 gateway=10.10.0.1 DNS=10.10.0.1 mask=255.255.254.0
+c4:27:28:11:22:33 -> 10.10.0.12 gateway=10.10.0.1 DNS=10.10.0.1 mask=255.255.254.0
+30:42:40:11:22:35 -> 10.10.0.253 gateway=10.10.0.1 DNS=10.10.0.1 mask=255.255.254.0
+30:42:40:11:22:33 -> 10.10.0.251 gateway=10.10.0.1 DNS=10.10.0.1 mask=255.255.254.0
+/tmp/env/lib/python3.12/site-packages/webauthn/helpers/verify_signature.py:3: CryptographyDeprecationWarning: DSA is deprecated and support will be removed in a future release. Use a more modern signature algorithm.
+  from cryptography.hazmat.primitives.asymmetric.dsa import DSAPublicKey
+PASS: two dynamic clients, one reservation, reacquisition after restart, DB bindings.

@@ -1,0 +1,2 @@
+PASS Single WAN default Xray config matches vpn6 for both example WANs
+PASS Single WAN classifier matches vpn6 byte for byte in 24 combinations of scope, exceptions, availability and fallback

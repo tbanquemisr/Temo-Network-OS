@@ -1,0 +1,69 @@
+--- a/desktop_network.py
++++ b/desktop_network.py
+@@ -99,11 +99,17 @@
+             raise ValueError(f'MAC changed on {p}')
+     nets = [ipaddress.IPv4Interface(manifest['lan_address']).network]
+     for w in manifest['wans']:
+-        a = ipaddress.IPv4Interface(w['address']); g = ipaddress.IPv4Address(w['gateway'])
+-        if g not in a.network or g in (a.ip, a.network.network_address, a.network.broadcast_address):
+-            raise ValueError('Invalid WAN gateway')
+-        if any(a.network.overlaps(n) for n in nets): raise ValueError('Overlapping networks')
+-        nets.append(a.network)
++        g = ipaddress.IPv4Address(w['gateway'])
++        if w['address'] == 'dhcp':
++            net = ipaddress.IPv4Network(w['upstream_subnet'])
++            if not net.is_private or net.prefixlen > 30 or not net.network_address < g < net.broadcast_address:
++                raise ValueError('Invalid DHCP upstream network or gateway')
++        else:
++            a = ipaddress.IPv4Interface(w['address']); net = a.network
++            if not net.network_address < g < net.broadcast_address or g == a.ip:
++                raise ValueError('Invalid WAN gateway')
++        if any(net.overlaps(n) for n in nets): raise ValueError('Overlapping networks')
++        nets.append(net)
+     return ports
+ 
+ 
+@@ -112,11 +118,32 @@
+     ports = validate(manifest)
+     eth = {p: {'dhcp4': False, 'dhcp6': False, 'accept-ra': False, 'optional': True} for p in ports}
+     wan = manifest['wans'][0]
+-    eth[wan['interface']].update(addresses=[wan['address']], routes=[{'to':'default','via':wan['gateway']}],
+-                                 nameservers={'addresses':[wan['gateway'], '1.1.1.1', '8.8.8.8']})
++    uplink=eth[wan['interface']]
++    uplink.update(routes=[{'to':'default','via':wan['gateway']}],
++                  nameservers={'addresses':[wan['gateway'], '1.1.1.1', '8.8.8.8']})
++    if wan['address']=='dhcp':
++        uplink.update(dhcp4=True, **{'dhcp4-overrides': {'use-routes':False,'use-dns':False,'use-domains':False}})
++    else:
++        uplink['addresses']=[wan['address']]
+     return json.dumps({'network': {'version':2, 'renderer':'networkd', 'ethernets':eth}}, indent=2)+'\n'
+ 
+ 
++def wait_bootstrap_lease(wan, timeout=45):
++    # Netplan optional interfaces may not have acquired a lease when apply returns.
++    expected=ipaddress.IPv4Network(wan['upstream_subnet']); deadline=time.monotonic()+timeout
++    while True:
++        rows=json.loads(run('ip','-j','-4','addr','show','dev',wan['interface']))
++        addresses=[ipaddress.IPv4Interface(f"{a['local']}/{a['prefixlen']}") for row in rows for a in row.get('addr_info',[]) if a.get('scope')=='global' and a.get('family')=='inet']
++        if addresses:
++            if len(addresses)!=1 or addresses[0].network!=expected or str(addresses[0].ip)==wan['gateway']:
++                raise ValueError('WAN DHCP lease does not match declared upstream network')
++            routes=json.loads(run('ip','-j','-4','route','show','default'))
++            if len(routes)==1 and routes[0].get('dev')==wan['interface'] and routes[0].get('gateway')==wan['gateway']:
++                return str(addresses[0])
++        if time.monotonic()>=deadline: raise ValueError('WAN DHCP lease/default route did not become ready')
++        time.sleep(.5)
++
++
+ def carrier_dropin(port):
+     if not re.fullmatch(r"[a-zA-Z0-9_.-]{1,15}", port): raise ValueError("Invalid LAN port")
+     return Path("/etc/systemd/network") / f"10-netplan-{port}.network.d" / "90-temo-local.conf"
+@@ -210,6 +237,8 @@
+         system('enable','--now',ND)
+         run('netplan','generate'); run('netplan','apply',timeout=90)
+         if active(NM) or not active(ND): raise ValueError('Network backend handoff failed')
++        wan=manifest['wans'][0]
++        if wan['address']=='dhcp': wait_bootstrap_lease(wan)
+         print('Desktop retained. Temporary networkd connection configured; recovery timer armed.')
+     except BaseException:
+         restore(); raise

@@ -1,0 +1,2 @@
+KERNEL ROUTES PASS: source-bound routing, mark routing, default switch both ways, unplugged marked WAN fail-closed; no nft or live internet
+VPN KERNEL ROUTES PASS: isolated marked/source routes, failed-path unreachable, surviving path and cleanup (veth, not actual Xray/TUN).

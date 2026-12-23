@@ -1,0 +1,17 @@
+<lab>/env/lib/python3.14/site-packages/webauthn/helpers/verify_signature.py:3: CryptographyDeprecationWarning: DSA is deprecated and support will be removed in a future release. Use a more modern signature algorithm.
+  from cryptography.hazmat.primitives.asymmetric.dsa import DSAPublicKey
+PASS daily download plan ar 390 save, overnight, reject overlap, remove, disable
+PASS daily download plan ar 1440 save, overnight, reject overlap, remove, disable
+PASS daily download plan en 390 save, overnight, reject overlap, remove, disable
+PASS daily download plan en 1440 save, overnight, reject overlap, remove, disable
+JavaScript syntax OK
+<lab>/env/lib/python3.14/site-packages/webauthn/helpers/verify_signature.py:3: CryptographyDeprecationWarning: DSA is deprecated and support will be removed in a future release. Use a more modern signature algorithm.
+  from cryptography.hazmat.primitives.asymmetric.dsa import DSAPublicKey
+PASS ar 390 standalone
+PASS ar 1440 existing owner
+PASS en 390 standalone
+PASS en 1440 existing owner
+PASS: weighted mode, replacement adapter, static form, submission, independent polling, stale worker
+PASS ar Single WAN default, 70/30, separate and shared nodes, preferred failover, Kill Switch, selection, single-line compatibility
+PASS en Single WAN default, 70/30, separate and shared nodes, preferred failover, Kill Switch, selection, single-line compatibility
+PASS: Chromium export download, V2 file chooser, preview, completion counts, confirmation, import, RTL and no JS exceptions (mock API).

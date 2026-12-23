@@ -1,0 +1,70 @@
+# Disposable test input only. Use nft --check in an empty network namespace.
+table inet temo_routed {
+    set approved_pairs { type ipv4_addr . ether_addr; flags timeout; timeout 15s; }
+    set approved_ips { type ipv4_addr; flags timeout; timeout 15s; }
+    chain budget_up { }
+    chain budget_down { }
+    chain forward {
+        type filter hook forward priority -20; policy drop;
+        meta nfproto ipv6 drop
+        ct state invalid drop
+        iifname { "lan0" } ip daddr { 192.168.11.0/24, 192.168.22.0/24, 10.10.0.0/24 } drop
+        iifname "lan0" ip saddr 10.10.0.0/24 oifname { "wan0", "wan1" } ip saddr . ether saddr @approved_pairs jump budget_up
+        iifname { "wan0", "wan1" } oifname "lan0" ip daddr 10.10.0.0/24 ip daddr @approved_ips ct state established,related jump budget_down
+    }
+    chain input {
+        type filter hook input priority -20; policy accept;
+        iifname { "wan0", "wan1" } ct state established,related accept
+        iifname { "wan0", "wan1" } drop
+        iifname { "lan0" } meta nfproto ipv6 drop
+        iifname "lan0" ip saddr 10.10.0.0/24 ip daddr 10.10.0.1 meta l4proto { udp, tcp } th dport 53 ip saddr . ether saddr @approved_pairs accept
+        iifname { "lan0" } meta l4proto { udp, tcp } th dport 53 drop
+    }
+    chain nat {
+        type nat hook postrouting priority 100; policy accept;
+        ip saddr { 10.10.0.0/24 } oifname { "wan0", "wan1" } masquerade
+    }
+}
+
+add table inet temo_path
+delete table inet temo_path
+add table inet temo_path
+add chain inet temo_path choose { type filter hook prerouting priority mangle; policy accept; }
+add rule inet temo_path choose meta nfproto != ipv4 return
+add rule inet temo_path choose iifname != { "lan0" } return
+add rule inet temo_path choose ip saddr != { 10.10.0.0/24 } return
+add rule inet temo_path choose meta mark & 0xffff0000 == 0x75010000 return
+add rule inet temo_path choose meta mark & 0xfff00000 == 0x75100000 return
+add rule inet temo_path choose ct mark & 0xfff00000 == 0x75100000 ct mark set ct mark & 0x0000ffff
+add rule inet temo_path choose fib daddr type local return
+add rule inet temo_path choose ip daddr { 10.10.0.0/24 } return
+add rule inet temo_path choose ct direction reply return
+add chain inet temo_path path_0
+add rule inet temo_path path_0 ct mark set (ct mark & 0x0000ffff) | 0x74010000
+add rule inet temo_path choose ct mark & 0xffff0000 == 0 meta l4proto { tcp, udp } jhash ip saddr . ip daddr . ip protocol . th sport . th dport mod 1 vmap { 0 : jump path_0 }
+add rule inet temo_path choose ct mark & 0xffff0000 == 0 jhash ip saddr . ip daddr . ip protocol mod 1 vmap { 0 : jump path_0 }
+add rule inet temo_path choose ct mark & 0xffff0000 != { 0x74010000 } drop
+add rule inet temo_path choose ct mark & 0xffff0000 == 0x74010000 meta mark set (meta mark & 0x0000ffff) | 0x74010000 return
+
+insert rule inet temo_routed forward iifname "lan0" ip saddr 10.10.0.0/24 ether saddr != { 02:00:00:00:00:09 } oifname != { "temovpn1", "temovpn2" } drop comment "temo-managed-vpn-admission"
+insert rule inet temo_routed input iifname "lan0" ip saddr 10.10.0.0/24 ether saddr != { 02:00:00:00:00:09 } meta l4proto { tcp, udp } th dport 53 drop comment "temo-managed-vpn-admission"
+insert rule inet temo_routed forward iifname "lan0" oifname temovpn1 ip saddr 10.10.0.0/24 meta mark & 0xffff0000 == 0x75100000 ct state != invalid ip saddr . ether saddr @approved_pairs jump budget_up comment "temo-managed-vpn-admission"
+insert rule inet temo_routed forward iifname temovpn1 oifname "lan0" ip daddr 10.10.0.0/24 ct state established,related ip daddr @approved_ips jump budget_down comment "temo-managed-vpn-admission"
+insert rule inet temo_routed forward iifname "lan0" oifname temovpn2 ip saddr 10.10.0.0/24 meta mark & 0xffff0000 == 0x75110000 ct state != invalid ip saddr . ether saddr @approved_pairs jump budget_up comment "temo-managed-vpn-admission"
+insert rule inet temo_routed forward iifname temovpn2 oifname "lan0" ip daddr 10.10.0.0/24 ct state established,related ip daddr @approved_ips jump budget_down comment "temo-managed-vpn-admission"
+add table inet temo_vpn_path
+delete table inet temo_vpn_path
+add table inet temo_vpn_path
+add chain inet temo_vpn_path select { type filter hook prerouting priority -160; policy accept; }
+add chain inet temo_vpn_path choose_path
+add rule inet temo_vpn_path choose_path ct mark & 0xffff0000 == 0x75100000 meta mark set (meta mark & 0x0000ffff) | 0x75100000 return
+add rule inet temo_vpn_path choose_path ct mark & 0xffff0000 == 0x75110000 meta mark set (meta mark & 0x0000ffff) | 0x75110000 return
+add rule inet temo_vpn_path choose_path ct mark & 0xfff00000 == 0x75100000 drop
+add chain inet temo_vpn_path vpn_pick_0
+add rule inet temo_vpn_path vpn_pick_0 ct mark set (ct mark & 0x0000ffff) | 0x75100000 meta mark set (meta mark & 0x0000ffff) | 0x75100000
+add rule inet temo_vpn_path choose_path jump vpn_pick_0
+add chain inet temo_vpn_path dns { type nat hook prerouting priority dstnat; policy accept; }
+add rule inet temo_vpn_path select iifname "lan0" ip saddr 10.10.0.0/24 ether saddr != { 02:00:00:00:00:09 } ip daddr { 192.168.11.0/24, 192.168.22.0/24 } return
+add rule inet temo_vpn_path select iifname "lan0" ip saddr 10.10.0.0/24 ether saddr != { 02:00:00:00:00:09 } ip daddr 10.10.0.1 meta l4proto { tcp, udp } th dport 53 jump choose_path
+add rule inet temo_vpn_path select iifname "lan0" ip saddr 10.10.0.0/24 ether saddr != { 02:00:00:00:00:09 } ip daddr != { 10.10.0.0/24 } fib daddr type != local jump choose_path
+add rule inet temo_vpn_path dns iifname "lan0" ip saddr 10.10.0.0/24 ether saddr != { 02:00:00:00:00:09 } ip daddr 10.10.0.1 meta l4proto { tcp, udp } th dport 53 dnat ip to 1.1.1.1

@@ -1,0 +1,22 @@
+Application changes since 12.2
+SHA256SUMS
+app/NOTICE
+app/api/app.py
+app/api/schemas.py
+app/api/temo_update_api.py
+app/core/timeutil.py
+app/quota/db.py
+app/quota/service.py
+app/release.version
+app/run.py
+app/temo/backup_job.py
+app/temo/clients.py
+app/temo/speed_plan.py
+app/web/js/components/downloadPlan.js
+app/web/js/i18n/ar.js
+app/web/js/i18n/en.js
+app/web/js/pages/people.js
+release.version
+
+Signed installation and migration manifests include Temo12.2 as a supported source.
+Additional tests in test_*_v123.py. See AUDIT-V12.3-AR.md.

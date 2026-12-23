@@ -1,0 +1,42 @@
+--- a/app/temo/network_transaction.py
++++ b/app/temo/network_transaction.py
+@@ -857,10 +857,16 @@
+         routes = self.ip("-4", "route", "show", "table", "all")
+         for wan in plan.wans:
+             table, priority = str(wan.table), str(12000 + wan.table - 3000)
+-            if any(str(rule.get("table")) == table and str(rule.get("priority")) == priority
+-                   and rule.get("src", "").removesuffix("/32") == wan.ip for rule in rules):
+-                self.run(["ip", "-4", "rule", "del", "priority", priority,
+-                          "from", f"{wan.ip}/32", "table", table])
++            for rule in rules:
++                source=rule.get("src", "").removesuffix("/32")
++                if (str(rule.get("table")) == table and str(rule.get("priority")) == priority
++                        and source and source!='all' and (wan.dhcp or source==wan.ip)):
++                    # DHCP state is process-local; clear owned source rules by
++                    # exact reserved table/priority even after a fresh process.
++                    try: source=str(ipaddress.IPv4Address(source))
++                    except ValueError: continue
++                    self.run(["ip", "-4", "rule", "del", "priority", priority,
++                              "from", f"{source}/32", "table", table])
+             for route in routes:
+                 if route.get("dev") != wan.interface or str(route.get("protocol")) not in {"static", "4"}:
+                     continue
+@@ -1051,9 +1057,17 @@
+     def verify_uplinks(self, profile):
+         # Netplan can return while networkd is still publishing its routes and
+         # rules. Keep forwarding closed until the full source-routing check passes.
+-        deadline = time.monotonic() + 5
++        dhcp_wans=any(wan.dhcp for wan in profile.plan.wans)
++        deadline = time.monotonic() + (30 if dhcp_wans else 5)
+         while True:
+             try:
++                if dhcp_wans:
++                    # The gateway process has not started during apply. Learn
++                    # leases and install source rules in this process first.
++                    from temo import wan_dhcp
++                    statuses=wan_dhcp.sync(profile.plan, lambda argv: execute(argv, check=False))
++                    if any(row['status']!='ok' for row in statuses):
++                        raise RoutedError('DHCP uplink lease not ready or outside declared subnet')
+                 self.verify_wan_routes(profile)
+                 break
+             except RoutedError:

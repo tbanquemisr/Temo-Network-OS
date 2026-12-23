@@ -1,0 +1,12 @@
+Testing 1.0.0-lab.vpn12.1-recovery
+user 2 device 2 Mbps 3.0 1.0 usage {'up_bytes': 2048, 'down_bytes': 4096, 'total_bytes': 6144}
+Testing 1.0.0-lab.vpn12.3-audit
+user 2 device 2 Mbps 3.0 1.0 usage {'up_bytes': 2048, 'down_bytes': 4096, 'total_bytes': 6144}
+Testing 1.0.0-lab.vpn12.3-audit
+user 2 device 2 Mbps 3.0 1.0 usage {'up_bytes': 2176, 'down_bytes': 4352, 'total_bytes': 6528}
+Testing 1.0.0-lab.vpn12.1-recovery
+user 2 device 2 Mbps 3.0 1.0 usage {'up_bytes': 2176, 'down_bytes': 4352, 'total_bytes': 6528}
+Testing 1.0.0-lab.vpn12.3-audit
+user 2 device 2 Mbps 3.0 1.0 usage {'up_bytes': 2176, 'down_bytes': 4352, 'total_bytes': 6528}
+PASS: V2 portable identities survive rollback/re-upgrade and re-export.
+PASS: signed stage, SQLite snapshot, runtime equality, schema check, exchange, later usage, rollback and re-upgrade.

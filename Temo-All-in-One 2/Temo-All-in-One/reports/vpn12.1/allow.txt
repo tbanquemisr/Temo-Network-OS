@@ -1,0 +1,3 @@
+/tmp/env/lib/python3.12/site-packages/webauthn/helpers/verify_signature.py:3: CryptographyDeprecationWarning: DSA is deprecated and support will be removed in a future release. Use a more modern signature algorithm.
+  from cryptography.hazmat.primitives.asymmetric.dsa import DSAPublicKey
+PASS: blocked before Allow, reachable after Allow, upstream and downstream metered, blocked again after administrative cut. {'up_bytes': 84, 'down_bytes': 84, 'total_bytes': 168}

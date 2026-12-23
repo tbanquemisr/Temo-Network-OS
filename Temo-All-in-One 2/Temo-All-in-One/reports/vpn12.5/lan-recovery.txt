@@ -1,0 +1,4 @@
+/tmp/env/lib/python3.12/site-packages/webauthn/helpers/verify_signature.py:3: CryptographyDeprecationWarning: DSA is deprecated and support will be removed in a future release. Use a more modern signature algorithm.
+  from cryptography.hazmat.primitives.asymmetric.dsa import DSAPublicKey
+PASS missing IP, exact bind, duplicate port, repair after loss and cable reconnect
+PASS netplan networkd ConfigureWithoutCarrier for physical LAN

@@ -1,0 +1,7 @@
+/opt/lib/webauthn/helpers/verify_signature.py:3: CryptographyDeprecationWarning: DSA is deprecated and support will be removed in a future release. Use a more modern signature algorithm.
+  from cryptography.hazmat.primitives.asymmetric.dsa import DSAPublicKey
+3.12.3 (main, Dec 15 2026, 18:28:39) [GCC 13.3.0] x86_64
+39 pinned packages verified on amd64
+PASS 1.0.0-lab.vpn12.3-audit startup imports, database initialization, account and top-up
+Xray 26.6.27 (Xray, Penetrates Everything.) 45cf289 (go1.26.4 linux/amd64)
+A unified platform for anti-censorship.

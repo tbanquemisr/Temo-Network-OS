@@ -1,0 +1,29 @@
+Ubuntu 24.04 ARM64. Backend install and removal before network activation. ARM64 test harness used a local Python wheel cache with unchanged payload. Selected lines.
+
+remove-lab
+PASS cancelled without removing the application.
+/etc/netplan/50-cloud-init.yaml: OK
+PASS complete removal, backup digest, Ubuntu networking unchanged on unconfigured installation.
+
+fresh-install
+Temo 1.0.0-lab.vpn12.4-audit
+Temo 1.0.0-lab.vpn12.4-audit
+No broken requirements found.
+No broken requirements found.
+Temo 1.0.0-lab.vpn12.4-audit installed. Activate the network from Temo Quick Setup to start the gateway.
+1.0.0-lab.vpn12.4-audit
+No broken requirements found.
+Temo 1.0.0-lab.vpn12.4-audit
+This release is already installed at /opt/temo. Its configuration and database are preserved.
+No broken requirements found.
+1.0.0-lab.vpn12.4-audit
+
+full-cycle
+PASS daily plan plus a disposable SQLite account and device on the installed release
+PASS removal stopped before changes with pending transaction
+PASS cancelled without removing the application.
+/etc/netplan/50-cloud-init.yaml: OK
+PASS complete removal, backup digest, Ubuntu networking unchanged on unconfigured installation.
+PASS recovered account, quota preference and SQLite consistency in private archive
+{"state": "clean", "residual": [], "reason": ""}
+Temo 1.0.0-lab.vpn12.4-audit

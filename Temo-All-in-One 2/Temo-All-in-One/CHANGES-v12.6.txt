@@ -1,0 +1,19 @@
+Application changes since 12.5
+SHA256SUMS
+app/api/app.py
+app/api/schemas.py
+app/release.version
+app/temo/clients.py
+app/web/js/components/ui.js
+app/web/js/i18n/ar.js
+app/web/js/i18n/en.js
+app/web/js/main.js
+app/web/js/pages/people.js
+release.version
+update-public.pem
+
+- Static/unmanaged client routers inside the DHCP pool are now auto-reserved in static_leases on Allow/Manage instead of failing with HTTP 409.
+- Allow dialog creates a metered person account directly with quota (Fixed GB / Auto) and Download/Upload speed caps.
+- Router devices (ZTE, TP-Link, Huawei, Tenda, MikroTik, etc.) are clearly badged as Router / راوتر under People & devices.
+- Removed the redundant Infrastructure & access points tab from the sidebar.
+- Signed installation and migration manifests include Temo12.5 as a supported source (19 total).

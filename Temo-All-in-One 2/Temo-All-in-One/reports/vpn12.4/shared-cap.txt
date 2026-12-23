@@ -1,0 +1,3 @@
+(111, 113) 6.108 Mbps of 6 Mbps configured
+(111, 112, 113) 6.11 Mbps of 6 Mbps configured
+PASS measured the shared download cap with two and three simultaneous destinations.

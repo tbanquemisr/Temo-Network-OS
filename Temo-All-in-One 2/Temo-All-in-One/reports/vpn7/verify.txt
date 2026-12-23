@@ -1,0 +1,24 @@
+Signature Verified Successfully
+Signature Verified Successfully
+Signature Verified Successfully
+Signature Verified Successfully
+Signature Verified Successfully
+Signature Verified Successfully
+Signature Verified Successfully
+Signature Verified Successfully
+Signature Verified Successfully
+Signature Verified Successfully
+All local signatures VERIFIED
+Payload 226 unchanged 218 modified 7 added 1 (app/temo/vpn_multi.py) removed 0
+SHA256SUMS
+app/release.version
+app/temo/routed_vpn.py
+app/temo/vpn_path.py
+app/temo/wan_policy.py
+app/web/js/pages/temoVpn.js
+release.version
+Original publisher files and archive contents, app versions, hashes, unchanged release trees OK
+Shell syntax and clean installer embedded file extraction OK
+Temo-All-in-One Python syntax OK 25
+v7checked-src Python syntax OK 91
+Dashboard JS syntax OK 50

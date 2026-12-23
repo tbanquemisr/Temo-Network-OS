@@ -1,0 +1,15 @@
+Application changes since 12.4
+SHA256SUMS
+app/NOTICE
+app/api/app.py
+app/quota/dns_rules.py
+app/release.version
+app/run.py
+app/temo/clients.py
+app/temo/lan_recovery.py
+app/temo/routed.py
+app/temo/speed_plan.py
+release.version
+
+Signed installation and migration manifests include Temo12.4 as a supported source.
+Additional tests in test_*_v125.py. See AUDIT-V12.5-AR.md.

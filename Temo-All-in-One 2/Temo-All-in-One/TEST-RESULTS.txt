@@ -1,0 +1,30 @@
+Temo R3 Xray MultiPath   |   1.0.0-lab.vpn7-xray-multipath   |   2026-12-13
+نسخة اختبار محلية. نجح 161 اختبارًا من 163. فشل اختبارا النواة عند فتح Netlink قبل إنشاء أي كارت افتراضي. لم تُختبر حركة فعلية على خطين.
+
+Evidence in reports/vpn7
+* full.txt preserves the full-suite result. The two failures are test_multiwan.py::test_actual_kernel_policy_routes and test_vpn_multi.py::test_kernel_route_isolation. The isolated environment refused the first veth setup operation with "Cannot open netlink socket: Operation not permitted". Neither test was changed to pass. runnable.txt is a second run excluding precisely those two cases.
+* ui.txt covers actual production JavaScript and simulated HTTP responses in headless Chromium. The VPN page was tested with production CSS at 390 x 844, in Arabic and English, including Single WAN, weighted 70/30, per-WAN or shared nodes, failover preference, Kill Switch polarity, saved state, subscriber selection and one-line compatibility. The WAN add-adapter regression suite also ran.
+* single.txt compares generated Single WAN configuration for two sample WANs and 24 packet classifier combinations against vpn6 MultiWAN.
+* Controller tests use SQLite plus simulated kernel, WAN status, process and probe inputs. They exercise policy persistence, failure during rule installation and persistence, loss of a WAN during checks, engine death, fallback timing, blocked DNS and forwarding rules, active/standby recovery, Skip VPN on accounts and devices, admission and quota chains, speed cap fields and return to the original mode. Route probes check both source and mark results before issuing a request. The 70/30 rule ranges were checked. No measured traffic ratio is claimed.
+* cycle.txt covers offline application directory exchange and SQLite for vpn5 MultiWAN, vpn6 MultiWAN and vpn6 MultiPath. All three preserved customer data and 3/1 Mbps device limits. A 6,144-byte database sample became 6,528 bytes after a second write and stayed at 6,528 through rollback and re-upgrade. The snapshot preserved the original total. Values are database fixtures.
+* verify.txt covers local Ed25519 signatures, payload contents and syntax. All eight allowed source identities staged in the automated tests. Wrong identity, invalid signature and corrupt payload checks passed. Only the local public key is shipped. Original publisher assets remain unchanged. The 226 files include 218 identical to vpn6 MultiWAN, four existing application/UI files changed, three version/checksum files changed and one new application module. No removals. Quota, shaping, database, dependencies, units, publisher key and integrated API entry points are unchanged.
+* nft-check/ contains five generated example rule sets for a disposable namespace. These are test fixtures only. The environment lacks nft and /dev/net/tun. Live Xray, physical Ethernet/USB, two independent ISPs, kernel nftables, throughput, on-wire billing, real leak testing, full installation, service restarts, reboot and long-duration behavior remain unverified. Older logs in other folders belong to earlier versions.
+
+Reproduction on a disposable Ubuntu 24.04 amd64 lab from the extracted Temo-All-in-One folder
+  bash Temo-Quick-Setup.sh --verify-only
+  lab=$(mktemp -d)
+  tar -xzf local-release/payload.tar.gz -C "$lab"
+  (cd "$lab" && sha256sum -c --quiet --strict SHA256SUMS)
+  python3.12 -m venv "$lab/venv"
+  "$lab/venv/bin/python" -m pip install --no-index --find-links="$lab/wheels/amd64" -r "$lab/requirements.txt"
+  "$lab/venv/bin/python" -m pip install --target "$lab/testing" pytest
+  PYTHONPATH="$lab/app:$lab/testing" unshare -Urn "$lab/venv/bin/python" -B -m pytest -q -p no:cacheprovider --tb=short
+  unshare -Urn python3 -B lab-release-cycle.py "$OLD_ZIP" "$lab/venv"
+  CHROMIUM="$CHROMIUM" node test_wan_ui.cjs "$lab/app"
+  CHROMIUM="$CHROMIUM" node test_vpn_ui.cjs "$lab/app"
+
+Set OLD_ZIP to a supported prior local ZIP. The UI tests need Playwright and a Chromium executable. The kernel tests require permitted nested user and network namespaces, iproute2 and veth. On a disposable lab with nftables, check each sample in its own namespace. Use only check mode and never load sample rules on a router.
+  for sample in reports/vpn7/nft-check/*.txt
+  do
+    unshare -Urn nft --check -f "$sample" || break
+  done

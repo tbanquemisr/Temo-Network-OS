@@ -1,0 +1,18 @@
+Gateway processes and dnsmasq in an isolated Ubuntu network namespace. Simulated systemctl, no Internet. Expected bind failure before 12.5.
+<lab>
+/tmp/env/lib/python3.12/site-packages/webauthn/helpers/verify_signature.py:3: CryptographyDeprecationWarning: DSA is deprecated and support will be removed in a future release. Use a more modern signature algorithm.
+  from cryptography.hazmat.primitives.asymmetric.dsa import DSAPublicKey
+/tmp/env/lib/python3.12/site-packages/webauthn/helpers/verify_signature.py:3: CryptographyDeprecationWarning: DSA is deprecated and support will be removed in a future release. Use a more modern signature algorithm.
+  from cryptography.hazmat.primitives.asymmetric.dsa import DSAPublicKey
+ERROR:    could not bind on any address out of [('10.10.0.1', 8080)]
+PASS reproduced missing address on actual Temo 12.2 gateway
+1.0.0-lab.vpn12.5-audit
+dashboard HTTP 200 body bytes 939
+dashboard HTTP 200 body bytes 939
+enp2s0@nolink    LOWERLAYERDOWN 10.10.0.1/23 
+LISTEN 0      2048   10.10.0.1:8080 0.0.0.0:*
+PASS actual 12.5 gateway recovered with no cable, exact LAN address only
+dashboard HTTP 200 body bytes 939
+dashboard HTTP 200 body bytes 939
+PASS restored deleted address during runtime, HTTP after 59 checks
+PASS metering closed on shutdown, original setting and DB integrity checked

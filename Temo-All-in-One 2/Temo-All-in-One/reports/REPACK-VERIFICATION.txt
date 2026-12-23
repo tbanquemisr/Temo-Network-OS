@@ -1,0 +1,12 @@
+Temo-Quick-Setup.sh: OK
+Temo-Quick-Setup.sh.sig: OK
+Temo-Release-Public.pem: OK
+Signature Verified Successfully
+Lab key fingerprint (DER SHA-256): 38edc2e30e8ae41f376190b1274ce1c9f7a15f909125ce1df05a3b24aeec3d42
+Verification only. No changes made.
+
+Original SHA256SUMS: all 8 entries match after joining source parts.
+All 3 detached signatures and internal update manifest verified with supplied lab key.
+Internal update manifest signature rejected by previous Desktop LAB public key.
+Embedded installer, signature and public key match the standalone originals.
+No system installation or networking test performed.

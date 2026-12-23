@@ -1,0 +1,1 @@
+PASS: weighted mode, replacement adapter, static form, submission, independent polling, stale worker

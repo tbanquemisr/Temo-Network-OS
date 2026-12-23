@@ -1,0 +1,18 @@
+Application changes since 12.1
+SHA256SUMS
+app/NOTICE
+app/api/app.py
+app/api/schemas.py
+app/quota/db.py
+app/quota/service.py
+app/quota/shaping.py
+app/release.version
+release.version
+
+Setup and recovery changes
+Temo-Quick-Setup.sh
+easy_setup.py
+host_prepare.py
+local-release/Temo-Update.py
+local-release/Temo-Maintenance.py
+local-release/Temo-Uninstall.py

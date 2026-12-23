@@ -1,0 +1,14 @@
+Isolated Ubuntu lab with synthetic records. System service actions and Desktop interface switching simulated. Early Temo12 errors in reproduction logs are expected.
+<lab>
+Stopping gateway and DHCP briefly for a consistent snapshot...
+Services restarted. Compressing and verifying snapshot...
+Backup and SQLite integrity verified.
+Backup: /var/backups/temo/temo-20261218T212259474362Z.tar.gz 
+SHA256: 15bd8c302bdbe0bb09c6081541ddfae2442c6b461b70816f742d98a97d23582b 
+Private backup includes credentials. Keep encrypted off-device copy. No automatic restore was performed.
+Backup and SQLite integrity verified.
+Backup and SQLite integrity verified.
+Recovered database: <lab>/restored.db. Compare this copy against current usage before activating it.
+etc/systemd/system/temo-gateway.service.d/95-graceful-accounting.conf
+/var/lib/temo/quota.db: OK
+PASS archive creation, validation, unit overrides, SQLite recovery, original database untouched. Simulated systemd only.

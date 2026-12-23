@@ -1,0 +1,102 @@
+Temo7 independent review — 2026-12-13
+Scope: conservative release verification fix; no modifications to signed runtime.
+Original: Temo7(1).zip. Same 1.0.0-lab.vpn7-xray-multipath build identity.
+
+Confirmed defect: original --verify-only returned exit 0 after bytes were appended to
+payload.tar.gz and the unsigned outer checksum list was recomputed. The detached
+signature checks did not connect the external payload to the signed manifest and
+only checked the top-level manifest, not all supported-source manifests.
+Normal installation previously checked the external hash in easy_setup.py.
+Fix: launcher calls local_maintenance before verification success; it checks signed
+payload hash, byte equality of the clean installer and update payload, build identity,
+completeness and signatures of source manifests, and rejects excess arguments.
+The changes are local wrapper validation only; no signature/key was replaced.
+
+Changes: Temo-Quick-Setup.sh, easy_setup.py, LOCAL-SHA256SUMS; added
+ test_launcher_verification.py and this report. All other original files unchanged,
+ including local-release/*, release/*, all original tests and the entire app payload.
+
+Independent execution in Linux sandbox, Python 3.13.5 (target is Ubuntu 24.04 amd64
+with Python 3.12). Used available test dependencies and bundled pure-Python aiosqlite
+and webauthn in a private directory. No project installation or host network changes.
+Original suite: 163 passed. Full suite after fix: 169 passed (6 new checks).
+Two real Linux kernel tests used disposable network namespaces and veth links, including
+source/mark routes, switching, unreachable fail-closed and cleanup. These are not live
+Xray tunnels or two physical internet lines.
+91 Python files parsed; 50 JavaScript files passed module syntax checks.
+Original publisher signatures, local signatures and payload SHA256SUMS verified.
+Browser UI tests could not run: Chromium returned ERR_BLOCKED_BY_ADMINISTRATOR on
+both the original intercepted test URL and a localhost-only temporary test copy.
+No production UI/test modifications were made. Previous reports are historical evidence.
+Not verified: nftables execution, real Xray/TUN, physical/USB WANs, end-to-end traffic,
+measured 70/30 split, real leak testing, full install/reboot and long-run behavior.
+This remains a local LAB release, not a production certification or publisher-approved build.
+
+Actual logs follow.
+
+--- temo_tamper_before.log ---
+Temo-Quick-Setup.sh: OK
+Temo-Quick-Setup.sh.sig: OK
+Temo-Release-Public.pem: OK
+Signature Verified Successfully
+Lab key fingerprint (DER SHA-256): 38edc2e30e8ae41f376190b1274ce1c9f7a15f909125ce1df05a3b24aeec3d42
+Verification only. No changes made.
+Signature Verified Successfully
+Signature Verified Successfully
+Local build key (NOT Instinct publisher): d6cee578174dc8089c8e855ffa70dbf9d4668b9098582af99e7e8e47025d4028  -
+
+--- temo_full.log ---
+........................................................................ [ 44%]
+........................................................................ [ 88%]
+...................                                                      [100%]
+163 passed in 13.70s
+
+--- temo_final_tests.log ---
+........................................................................ [ 42%]
+........................................................................ [ 85%]
+.........................                                                [100%]
+169 passed in 13.59s
+
+--- temo_kernel1.log ---
+KERNEL ROUTES PASS: source-bound routing, mark routing, default switch both ways, unplugged marked WAN fail-closed; no nft or live internet
+
+--- temo_kernel2.log ---
+VPN KERNEL ROUTES PASS: isolated marked/source routes, failed-path unreachable, surviving path and cleanup (veth, not actual Xray/TUN).
+
+--- temo_verify_after.log ---
+Temo-Quick-Setup.sh: OK
+Temo-Quick-Setup.sh.sig: OK
+Temo-Release-Public.pem: OK
+Signature Verified Successfully
+Lab key fingerprint (DER SHA-256): 38edc2e30e8ae41f376190b1274ce1c9f7a15f909125ce1df05a3b24aeec3d42
+Verification only. No changes made.
+Signature Verified Successfully
+Signature Verified Successfully
+Signature Verified Successfully
+Signature Verified Successfully
+Signature Verified Successfully
+Signature Verified Successfully
+Signature Verified Successfully
+Signature Verified Successfully
+Signature Verified Successfully
+Signature Verified Successfully
+Signed installer, payload and all upgrade manifests agree.
+Local build key (NOT Instinct publisher): d6cee578174dc8089c8e855ffa70dbf9d4668b9098582af99e7e8e47025d4028  -
+
+--- temo_wan_ui.log ---
+page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR at http://temo.test/
+Call log:
+  - navigating to "http://temo.test/", waiting until "load"
+
+    at /mnt/data/temo_audit/Temo-All-in-One/test_wan_ui.cjs:33:16 {
+  name: 'Error'
+}
+
+--- temo_vpn_ui.log ---
+page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR at http://temo.test/#/vpn
+Call log:
+  - navigating to "http://temo.test/#/vpn", waiting until "load"
+
+    at /mnt/data/temo_audit/Temo-All-in-One/test_vpn_ui.cjs:39:18 {
+  name: 'Error'
+}

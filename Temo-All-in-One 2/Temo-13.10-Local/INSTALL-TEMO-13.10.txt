@@ -1,0 +1,28 @@
+Temo 13.10 (1.0.0-lab.vpn13.10-stable) — User Groups & Hierarchical Speed Plans
+=============================================================================
+Built cleanly on top of Temo 13.8 (1.0.0-lab.vpn13.8-stable)
+Zero SQLite schema changes — 100% rollback-safe to Temo 13.8.
+
+Archive: Temo13.10-app-update.tar.gz
+SHA-256: 6e63d26adb3b8c8613d546003a1fd3d667622971e6a98fd95c74b2fedb65f15c
+
+-----------------------------------------------------------------------------
+1) Safe Upgrade on NUC (keeps a full backup of your running 13.8 app/)
+-----------------------------------------------------------------------------
+cd /home/nuc/Downloads && \
+echo "6e63d26adb3b8c8613d546003a1fd3d667622971e6a98fd95c74b2fedb65f15c  Temo13.10-app-update.tar.gz" | sha256sum -c - && \
+sudo systemctl stop temo-gateway && \
+sudo cp -a /opt/temo/app /opt/temo/app.bak-13.8-$(date +%Y%m%d-%H%M%S) && \
+sudo tar -xzmf /home/nuc/Downloads/Temo13.10-app-update.tar.gz -C /opt/temo && \
+sudo rm -f /opt/temo/app/web/js/components/downloadPlan.js && \
+sudo find /opt/temo/app -type d -name "__pycache__" -exec rm -rf {} + && \
+sudo systemctl start temo-gateway && \
+sudo systemctl status temo-gateway --no-pager
+
+-----------------------------------------------------------------------------
+2) Instant Rollback to Temo 13.8 (if ever needed)
+-----------------------------------------------------------------------------
+sudo systemctl stop temo-gateway
+sudo rm -rf /opt/temo/app
+sudo mv /opt/temo/app.bak-13.8-<TIMESTAMP> /opt/temo/app
+sudo systemctl start temo-gateway

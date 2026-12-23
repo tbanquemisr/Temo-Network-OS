@@ -1,0 +1,1 @@
+PASS: blocked before Allow, reachable after Allow, upstream and downstream metered, blocked again after administrative cut. {'up_bytes': 84, 'down_bytes': 84, 'total_bytes': 168}

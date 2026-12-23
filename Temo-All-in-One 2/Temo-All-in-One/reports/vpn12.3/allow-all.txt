@@ -1,0 +1,12 @@
+/tmp/env/lib/python3.12/site-packages/webauthn/helpers/verify_signature.py:3: CryptographyDeprecationWarning: DSA is deprecated and support will be removed in a future release. Use a more modern signature algorithm.
+  from cryptography.hazmat.primitives.asymmetric.dsa import DSAPublicKey
+tc tc failed (best-effort, ignoring): Error: Cannot delete qdisc with handle of zero.
+tc tc failed (best-effort, ignoring): Error: Cannot find specified qdisc on specified device.
+tc tc failed (best-effort, ignoring): Error: Cannot delete qdisc with handle of zero.
+tc tc failed (best-effort, ignoring): Error: Cannot delete qdisc with handle of zero.
+tc tc failed (best-effort, ignoring): Error: Cannot find specified qdisc on specified device.
+tc tc failed (best-effort, ignoring): Error: Cannot delete qdisc with handle of zero.
+tc tc failed (best-effort, ignoring): Error: Cannot find specified qdisc on specified device.
+tc tc failed (best-effort, ignoring): Error: Cannot delete qdisc with handle of zero.
+PASS shared admission at 6 Mbps, real upload and download counted for the device and its owner {'up_bytes': 84, 'down_bytes': 84, 'total_bytes': 168}
+PASS 1 Mbps fallback installed, administrative hold and blacklist enforced, closing shared access restores normal policy.
